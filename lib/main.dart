@@ -274,7 +274,187 @@ class _HomePageState extends State<HomePage> {
                     controller: amount,
                     keyboardType:
                         const TextInputType.numberWithOptions(decimal: true),
-                    decoration: const InputDecoration(labelText: 'Importe $'),
+                    decoration: const InputDecoration(labelText: 'Importe \),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            SizedBox(
+              height: 50,
+              child: FilledButton.icon(
+                onPressed: addEntry,
+                icon: const Icon(Icons.add_circle_outline),
+                label: const Text('GUARDAR REGISTRO'),
+                style: FilledButton.styleFrom(
+                  backgroundColor: const Color(0xFF1769C2),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 20),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  'REGISTROS · $shift',
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w900,
+                    fontSize: 16,
+                  ),
+                ),
+                Text(
+                  '${visible.length} entradas',
+                  style: const TextStyle(color: Colors.black54),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            if (visible.isEmpty)
+              Container(
+                padding: const EdgeInsets.all(22),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: const Center(
+                  child: Text(
+                    'No hay registros en este turno todavía.',
+                    style: TextStyle(color: Colors.black54),
+                  ),
+                ),
+              )
+            else
+              ...visible.map(
+                (entry) => Card(
+                  color: Colors.white,
+                  elevation: 0,
+                  child: ListTile(
+                    title: Text(
+                      '${entry.reference}  ·  ${money.format(entry.amount)}',
+                      style: const TextStyle(fontWeight: FontWeight.bold),
+                    ),
+                    subtitle: Text(
+                      '${entry.person}${entry.concept.isEmpty ? '' : ' • ${entry.concept}'}',
+                    ),
+                    trailing: IconButton(
+                      icon: const Icon(Icons.delete_outline),
+                      onPressed: () => removeEntry(entry),
+                    ),
+                  ),
+                ),
+              ),
+            const SizedBox(height: 12),
+            Container(
+              padding: const EdgeInsets.all(18),
+              decoration: BoxDecoration(
+                color: const Color(0xFF102A50),
+                borderRadius: BorderRadius.circular(18),
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  const Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'TOTAL DEL TURNO',
+                        style: TextStyle(
+                          color: Colors.white70,
+                          fontSize: 12,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      SizedBox(height: 4),
+                      Text(
+                        'Resumen actual',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ],
+                  ),
+                  Text(
+                    money.format(total),
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 23,
+                      fontWeight: FontWeight.w900,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 12),
+            SizedBox(
+              height: 52,
+              child: FilledButton.icon(
+                onPressed: shareSummary,
+                icon: const Icon(Icons.share),
+                label: const Text('COMPARTIR RESUMEN'),
+                style: FilledButton.styleFrom(
+                  backgroundColor: const Color(0xFF16834A),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                ),
+              ),
+            ),
+            const Padding(
+              padding: EdgeInsets.only(top: 12),
+              child: Text(
+                'Herramienta de registro administrativo para movimientos y cobros permitidos. El resumen compartido contiene solo referencias e importes.',
+                textAlign: TextAlign.center,
+                style: TextStyle(color: Colors.black54, fontSize: 11),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _shiftButton(String label, IconData icon) {
+    final selected = shift == label;
+    return InkWell(
+      onTap: () => setState(() => shift = label),
+      borderRadius: BorderRadius.circular(14),
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 13),
+        decoration: BoxDecoration(
+          color: selected ? Colors.white : Colors.white.withOpacity(.12),
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(
+            color: Colors.white.withOpacity(selected ? 1 : .25),
+          ),
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(
+              icon,
+              color: selected ? const Color(0xFF102A50) : Colors.white,
+              size: 19,
+            ),
+            const SizedBox(width: 7),
+            Text(
+              label,
+              style: TextStyle(
+                color: selected ? const Color(0xFF102A50) : Colors.white,
+                fontWeight: FontWeight.w900,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+),
                   ),
                 ),
               ],
